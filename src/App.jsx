@@ -12,6 +12,8 @@ import About from "./pages/About";
 import Testimonials from "./pages/Testimonials";
 import FAQ from "./pages/FAQ";
 import RefundPolicy from "./pages/RefundPolicy";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
 import Pricing from "./pages/Pricing";
 import Enquiry from "./pages/Enquiry";
 import Contact from "./pages/Contact";
@@ -34,6 +36,8 @@ export default function App() {
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/refund-policy" element={<RefundPolicy />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/enquiry/:type" element={<Enquiry />} />
           <Route path="/contact" element={<Contact />} />

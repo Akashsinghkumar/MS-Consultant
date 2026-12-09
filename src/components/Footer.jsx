@@ -222,11 +222,11 @@ export default function Footer() {
             </span>
           </div>
           <div className="copyright-right">
-            <Link to="/refund-policy#payments">Terms of Services</Link>
+            <Link to="/terms-of-service">Terms of Services</Link>
             <span className="footer-pipe" aria-hidden="true">
               |
             </span>
-            <Link to="/refund-policy#compliance">Privacy Policy</Link>
+            <Link to="/privacy-policy">Privacy Policy</Link>
             <span className="footer-pipe" aria-hidden="true">
               |
             </span>
