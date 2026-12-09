@@ -1277,8 +1277,7 @@ section {
 }
 .footer-col {
   min-width: 0;
-  padding: 0 28px;
-  border-right: 1px solid rgba(245, 158, 11, 0.45);
+  padding: 0 24px;
 }
 .footer-col:first-child {
   padding-left: 0;
