@@ -1956,26 +1956,26 @@ main .reveal.is-visible {
 .btn::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  height: 55%;
+  top: 0;
+  bottom: 0;
+  width: 55%;
   z-index: -1;
   transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;
 }
 .btn::before {
-  top: 0;
-  transform: scaleY(0);
-  transform-origin: top;
+  left: 0;
+  transform: scaleX(0);
+  transform-origin: left;
 }
 .btn::after {
-  bottom: 0;
-  transform: scaleY(0);
-  transform-origin: bottom;
+  right: 0;
+  transform: scaleX(0);
+  transform-origin: right;
 }
 .btn:hover::before,
 .btn:hover::after {
-  transform: scaleY(1);
+  transform: scaleX(1);
 }
 .btn:hover {
   transform: translateY(-2px);
