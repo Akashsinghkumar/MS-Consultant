@@ -128,9 +128,13 @@ a {
   white-space: nowrap;
   border: none;
 }
+.navbar-actions .btn::before,
+.navbar-actions .btn::after {
+  background: var(--text);
+}
 .navbar-actions .btn:hover {
-  background: #e8aa25;
-  color: #000000;
+  background: #f4b938;
+  color: #ffffff;
 }
 @media (max-width: 1180px) {
   .brand {
@@ -534,6 +538,10 @@ section {
   }
 }
 
+.card {
+  display: flex;
+  flex-direction: column;
+}
 .card,
 .panel-card {
   background: var(--panel);
@@ -546,8 +554,15 @@ section {
   font-weight: 700;
   margin-bottom: 6px;
 }
+.card p {
+  margin-bottom: 20px;
+}
+.card p:last-child {
+  margin-bottom: 0;
+}
 .card .btn {
-  margin-top: 14px;
+  align-self: flex-start;
+  margin-top: auto;
 }
 .panel-card h2 {
   font-size: 1.3rem;
@@ -1928,11 +1943,39 @@ main .reveal.is-visible {
 }
 
 .btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 55%;
+  z-index: -1;
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.btn::before {
+  top: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.btn::after {
+  bottom: 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+}
+.btn:hover::before,
+.btn:hover::after {
+  transform: scaleY(1);
 }
 .btn:hover {
   transform: translateY(-2px);
@@ -1940,12 +1983,21 @@ main .reveal.is-visible {
 .btn:active {
   transform: translateY(0) scale(0.97);
 }
+.btn-primary::before,
+.btn-primary::after {
+  background: var(--text);
+}
 .btn-primary:hover {
-  box-shadow: 0 10px 22px rgba(232, 179, 76, 0.5);
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(27, 35, 64, 0.22);
+}
+.btn-ghost::before,
+.btn-ghost::after {
+  background: var(--accent);
 }
 .btn-ghost:hover {
-  border-color: var(--accent2);
-  color: var(--accent2);
+  border-color: var(--accent);
+  color: #000000;
 }
 
 /* Nav links: underline slides in on hover / current page */
