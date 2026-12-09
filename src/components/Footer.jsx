@@ -94,7 +94,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://www.instagram.com/"
+              href="https://www.instagram.com/ms_consultant_2019?avpt=MThneGI5cmhnemtheQ=="
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -115,7 +115,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://www.youtube.com/"
+              href="https://youtube.com/@maasaraswati.consultant?si=74zbwWIgrgs84PqL"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="YouTube"
