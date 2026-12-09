@@ -1270,8 +1270,15 @@ section {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 28px;
+  grid-template-columns: 1.5fr 1fr 1fr 1.25fr 1.1fr;
+  gap: 32px;
+  max-width: 1280px;
+}
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+  }
 }
 /* Grid items don't shrink below their content's natural width by default,
    so a long unbroken string (like an email address) pushes past its own
@@ -1326,6 +1333,7 @@ section {
   border-top: 1px solid var(--line);
   font-size: 0.82rem;
   color: var(--sub);
+  max-width: 1280px;
 }
 
 /* WhatsApp floating button */
