@@ -1361,6 +1361,202 @@ section {
   text-decoration: underline;
 }
 
+/* Refund & Cancellation Policy page */
+.policy-section {
+  padding-top: 8px;
+  padding-bottom: 72px;
+}
+.policy-toc {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+.policy-toc h2 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.policy-toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px 18px;
+  list-style: none;
+}
+.policy-toc-grid a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--sub);
+  padding: 4px 0;
+  transition: color 0.15s ease;
+}
+.policy-toc-grid a span {
+  font-weight: 700;
+  color: var(--accent2);
+  font-size: 0.8rem;
+  min-width: 22px;
+}
+.policy-toc-grid a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.policy-doc {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.policy-block {
+  scroll-margin-top: 96px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.policy-block:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.policy-block h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.policy-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: #fff4d8;
+  color: #8a5a00;
+  font-size: 0.85rem;
+  font-weight: 800;
+  flex: none;
+}
+.policy-block p {
+  color: var(--sub);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.policy-block p:last-child {
+  margin-bottom: 0;
+}
+.policy-block ul {
+  color: var(--sub);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  padding-left: 22px;
+  margin: 10px 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.policy-block li::marker {
+  color: var(--accent);
+}
+.policy-callout {
+  background: #fffbf0;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-top: 14px;
+  color: var(--text);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+.policy-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 16px 0;
+}
+.policy-box {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  background: #fffdf7;
+}
+.policy-box.is-refundable {
+  border-top: 3px solid #16a34a;
+}
+.policy-box.is-nonrefundable {
+  border-top: 3px solid #d97706;
+}
+.policy-box h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.policy-box ul {
+  margin-bottom: 0;
+}
+.policy-contact-box {
+  background: #fffbf0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+.policy-contact-box a {
+  color: var(--accent2);
+  font-weight: 600;
+}
+.policy-contact-box a:hover {
+  text-decoration: underline;
+}
+.policy-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.policy-footer-meta {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  font-size: 0.86rem;
+  color: var(--sub);
+}
+.policy-badge {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fff4d8;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .policy-doc {
+    padding: 22px 18px;
+    gap: 24px;
+  }
+  .policy-split {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* =====================================================================
    Animations
    All motion is switched off for people who set "reduce motion" (bottom).
