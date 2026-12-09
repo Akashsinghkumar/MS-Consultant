@@ -1293,10 +1293,10 @@ section {
   word-break: break-word;
 }
 .footer-logo {
-  height: 58px;
+  height: 68px;
   width: auto;
-  margin-top: -4px;
-  margin-bottom: 26px;
+  margin-top: -22px;
+  margin-bottom: 30px;
 }
 .footer-desc {
   color: var(--text);
