@@ -538,7 +538,8 @@ section {
   }
 }
 
-.card {
+.card,
+.grid-2x2 > .panel-card {
   display: flex;
   flex-direction: column;
 }
@@ -554,13 +555,16 @@ section {
   font-weight: 700;
   margin-bottom: 6px;
 }
-.card p {
+.card p,
+.grid-2x2 > .panel-card > p {
   margin-bottom: 20px;
 }
-.card p:last-child {
+.card p:last-child,
+.grid-2x2 > .panel-card > p:last-child {
   margin-bottom: 0;
 }
-.card .btn {
+.card .btn,
+.grid-2x2 > .panel-card > .btn {
   align-self: flex-start;
   margin-top: auto;
 }
