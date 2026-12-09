@@ -1265,75 +1265,238 @@ section {
 
 /* Footer */
 .site-footer {
-  border-top: 1px solid var(--line);
-  padding: 36px 0 20px;
+  background: var(--bg);
+  border-top: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 46px 0 0;
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.25fr 1.1fr;
-  gap: 32px;
+  grid-template-columns: 1.45fr 0.95fr 0.85fr 1.25fr 1.15fr;
+  gap: 0;
   max-width: 1280px;
 }
-@media (max-width: 900px) {
-  .footer-grid {
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 24px;
-  }
-}
-/* Grid items don't shrink below their content's natural width by default,
-   so a long unbroken string (like an email address) pushes past its own
-   column into the next one instead of wrapping. These two rules fix that. */
-.footer-grid > div {
+.footer-col {
   min-width: 0;
+  padding: 0 28px;
+  border-right: 1px solid rgba(245, 158, 11, 0.45);
+}
+.footer-col:first-child {
+  padding-left: 0;
+}
+.footer-col:last-child {
+  padding-right: 0;
+  border-right: none;
 }
 .footer-grid p,
 .footer-grid a {
   overflow-wrap: break-word;
   word-break: break-word;
 }
+.footer-logo {
+  height: 60px;
+  width: auto;
+  margin-bottom: 14px;
+}
+.footer-desc {
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer-socials a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid #f59e0b;
+  color: #f59e0b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.footer-socials a:hover {
+  background: #f59e0b;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
 .site-footer h4 {
-  font-size: 0.85rem;
-  margin-bottom: 10px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  position: relative;
+}
+.site-footer h4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 38px;
+  height: 4px;
+  border-radius: 99px;
+  background: #f59e0b;
 }
 .footer-links {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 11px;
 }
 .footer-links a {
-  color: var(--sub);
-  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 0.94rem;
+}
+.footer-chevron {
+  color: #f59e0b;
+  flex: none;
 }
 .footer-links a:hover {
+  color: #d97706;
+}
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   color: var(--text);
+  font-size: 0.94rem;
+}
+.footer-contact-item strong {
+  font-weight: 700;
+}
+.footer-contact-item:hover {
+  color: #d97706;
+}
+.footer-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #f59e0b;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.footer-offices-list {
+  display: flex;
+  flex-direction: column;
 }
 .footer-office {
-  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(27, 35, 64, 0.12);
+}
+.footer-office:first-child {
+  padding-top: 0;
+}
+.footer-office:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.footer-pin {
+  color: #f59e0b;
+  flex: none;
+  margin-top: 2px;
 }
 .footer-office-name {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text);
-  font-size: 0.88rem;
-  margin-bottom: 2px;
+  font-size: 0.92rem;
+  margin-bottom: 3px;
 }
 .footer-directions {
-  color: var(--accent2);
-  font-size: 0.82rem;
+  color: #f59e0b;
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 .footer-directions:hover {
   text-decoration: underline;
 }
 .footer-directions-pending {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+}
+.footer-bottom {
+  margin-top: 40px;
+  border-top: 1px solid rgba(245, 158, 11, 0.6);
+  padding: 18px 0;
 }
 .copyright {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-  font-size: 0.82rem;
-  color: var(--sub);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--text);
   max-width: 1280px;
+}
+.copyright-left,
+.copyright-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.footer-pipe {
+  color: #f59e0b;
+  font-weight: 600;
+}
+.footer-credit-link {
+  color: #f59e0b;
+  font-weight: 700;
+}
+.footer-credit-link:hover {
+  text-decoration: underline;
+}
+.copyright-right a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.copyright-right a:hover {
+  color: #d97706;
+}
+@media (max-width: 1080px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .footer-col {
+    padding: 0;
+    border-right: none;
+  }
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .copyright {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 /* WhatsApp floating button */
@@ -1803,7 +1966,7 @@ main .reveal.is-visible {
   transform: scaleX(1);
 }
 .footer-links a {
-  display: inline-block;
+  display: inline-flex;
   transition:
     color 0.2s ease,
     transform 0.2s ease;
