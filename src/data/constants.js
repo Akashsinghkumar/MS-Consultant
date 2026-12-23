@@ -424,10 +424,9 @@ export const BUSINESS_CONSULTING_ENQUIRY_FIELDS = [
 export const RAZORPAY_SUBSCRIPTION_LINK = ""; // e.g. "https://rzp.io/i/xxxxxxx"
 
 // These 3 tiers power the "Pay Now" section on the Pricing page.
-// "buttonId" is empty until a real Razorpay Payment Button is created for
-// that exact amount (Razorpay buttons are fixed-amount, so each plan needs
-// its own button) — until then, Pay Now falls back to WhatsApp
-// automatically, so nothing breaks or charges the wrong amount.
+// Set either "buttonId" (Razorpay Payment Button ID, e.g. "pl_xxx") or
+// "paymentUrl" (Razorpay Payment Page link, e.g. "https://rzp.io/rzp/xxx")
+// for a plan. Until one is set, Pay Now falls back to WhatsApp automatically.
 export const PRICING_PLANS = [
   {
     key: "basic",
@@ -441,6 +440,7 @@ export const PRICING_PLANS = [
       "Business Consulting — Initial business consultation",
     ],
     buttonId: "",
+    paymentUrl: "https://rzp.io/rzp/a13w4kc",
   },
   {
     key: "premium",
@@ -454,6 +454,7 @@ export const PRICING_PLANS = [
       " Business Consulting — Business strategy & growth planning",
     ],
     buttonId: "",
+    paymentUrl: "",
   },
   {
     key: "standard",
@@ -467,5 +468,6 @@ export const PRICING_PLANS = [
       " Business Consulting — Comprehensive business consulting ",
     ],
     buttonId: "",
+    paymentUrl: "",
   },
 ];

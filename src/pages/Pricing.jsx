@@ -96,6 +96,15 @@ export default function Pricing() {
                 <div className="plan-pay">
                   {plan.buttonId ? (
                     <RazorpayButton buttonId={plan.buttonId} />
+                  ) : plan.paymentUrl ? (
+                    <a
+                      className="btn btn-primary"
+                      href={plan.paymentUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Pay Now — {plan.price}
+                    </a>
                   ) : (
                     <WhatsAppCTA
                       message={`Hi ${COMPANY_NAME}, I'd like to go ahead with the ${plan.name} plan (${plan.price}).`}
