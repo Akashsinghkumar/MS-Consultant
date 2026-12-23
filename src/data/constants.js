@@ -454,7 +454,7 @@ export const PRICING_PLANS = [
       " Business Consulting — Business strategy & growth planning",
     ],
     buttonId: "",
-    paymentUrl: "",
+    paymentUrl: "https://rzp.io/rzp/a13w4kc",
   },
   {
     key: "standard",
@@ -468,6 +468,6 @@ export const PRICING_PLANS = [
       " Business Consulting — Comprehensive business consulting ",
     ],
     buttonId: "",
-    paymentUrl: "",
+    paymentUrl: "https://rzp.io/rzp/a13w4kc",
   },
 ];
