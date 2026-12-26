@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { validateFacultyField } from "../data/facultyValidation";
-import { readServiceResponse } from "../data/readServiceResponse";
+import { registerFaculty } from "../data/facultyService";
 
 const groups = [
   {
@@ -71,12 +71,8 @@ export default function FacultyRegistration() {
     setStatus("sending");
     setError("");
     try {
-      const response = await fetch("/api/faculty/register", {
-        method: "POST",
-        body: data,
-      });
-      const result = await readServiceResponse(response);
-      if (!response.ok || !result.paymentUrl) throw new Error(result.error || "Registration could not be submitted.");
+      const result = await registerFaculty(data);
+      if (!result.paymentUrl) throw new Error(result.error || "Registration could not be submitted.");
       window.location.assign(result.paymentUrl);
     } catch (err) {
       setStatus("error");

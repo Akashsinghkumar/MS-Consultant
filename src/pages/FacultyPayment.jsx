@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { readServiceResponse } from "../data/readServiceResponse";
+import { checkFacultyStatus } from "../data/facultyService";
 
 export default function FacultyPayment() {
   const [params] = useSearchParams();
@@ -14,9 +14,7 @@ export default function FacultyPayment() {
     let timeout;
     async function check() {
       try {
-        const response = await fetch(`/api/faculty/status?ref=${encodeURIComponent(reference)}`);
-        if (!response.ok) throw new Error("Payment status unavailable.");
-        const data = await readServiceResponse(response);
+        const data = await checkFacultyStatus(reference);
         if (!active) return;
         setResult(data);
         setError("");
