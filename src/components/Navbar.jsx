@@ -14,23 +14,14 @@ const afterServicesLinks = [
   { to: "/contact", label: "Contact" },
 ];
 
-// Full flat list for the mobile menu, in the same order — services included
-// individually here since there's no room for a hover dropdown on mobile.
-const allLinks = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  ...VERTICALS.map((v) => ({ to: v.path, label: v.label })),
-  { to: "/pricing", label: "Pricing" },
-  { to: "/how-it-works", label: "How It Works" },
-  { to: "/contact", label: "Contact" },
-];
-
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const servicesRef = useRef(null);
+  const headerRef = useRef(null);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -42,7 +33,42 @@ export default function Navbar() {
   useEffect(() => {
     setOpen(false);
     setServicesOpen(false);
+    setMobileServicesOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
+  }, [open]);
+
+  useEffect(() => {
+    function onKey(event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        setServicesOpen(false);
+      }
+    }
+    function onPointer(event) {
+      if (headerRef.current && !headerRef.current.contains(event.target)) setOpen(false);
+    }
+    const desktop = window.matchMedia("(min-width: 1181px)");
+    function onResize() {
+      if (desktop.matches) {
+        setOpen(false);
+        setMobileServicesOpen(false);
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, []);
 
   // Close the Services dropdown on outside click (mouse) — keyboard users
   // get it via onBlur on the wrapper, handled inline below.
@@ -60,7 +86,7 @@ export default function Navbar() {
   const servicesActive = VERTICALS.some((v) => location.pathname === v.path);
 
   return (
-    <header className={`site-header${scrolled ? " scrolled" : ""}`}>
+    <header ref={headerRef} className={`site-header${scrolled ? " scrolled" : ""}`}>
       <nav className="wrap navbar">
         <NavLink to="/" className="brand">
           <img src={logo} alt="Guruzan MS Consultant" className="logo-img" />
@@ -142,7 +168,8 @@ export default function Navbar() {
             className={`hamburger${open ? " is-open" : ""}`}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            onClick={() => setOpen(!open)}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen((value) => !value)}
           >
             <span />
             <span />
@@ -152,18 +179,55 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="mobile-menu">
+        <div className="mobile-menu" id="mobile-navigation" aria-label="Mobile navigation">
           <div className="wrap">
-            {allLinks.map((l) => (
+            {[{ to: "/", label: "Home" }, { to: "/about", label: "About" }].map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 end={l.to === "/"}
+                onClick={() => setOpen(false)}
                 className={({ isActive }) => (isActive ? "active" : "")}
               >
                 {l.label}
               </NavLink>
             ))}
+            <button
+              className="mobile-services-trigger"
+              type="button"
+              aria-expanded={mobileServicesOpen}
+              aria-controls="mobile-services"
+              onClick={() => setMobileServicesOpen((value) => !value)}
+            >
+              Services <span aria-hidden="true">{mobileServicesOpen ? "−" : "+"}</span>
+            </button>
+            {mobileServicesOpen && (
+              <div className="mobile-services" id="mobile-services">
+                {VERTICALS.map((v) => (
+                  <div className="mobile-service-item" key={v.path}>
+                    <NavLink to={v.path} onClick={() => setOpen(false)}
+                      className={({ isActive }) => isActive ? "active" : ""}>
+                      {v.label}
+                    </NavLink>
+                    <div className="mobile-service-actions">
+                      <NavLink to={v.path} onClick={() => setOpen(false)}>Learn more →</NavLink>
+                      <WhatsAppCTA message={`Hi ${COMPANY_NAME}, I'd like a quote for ${v.label}.`}>
+                        Get a quote
+                      </WhatsAppCTA>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {afterServicesLinks.map((l) => (
+              <NavLink key={l.to} to={l.to} onClick={() => setOpen(false)}
+                className={({ isActive }) => isActive ? "active" : ""}>
+                {l.label}
+              </NavLink>
+            ))}
+            <WhatsAppCTA message={`Hi ${COMPANY_NAME}, I'd like to know more.`}>
+              Get Consult
+            </WhatsAppCTA>
           </div>
         </div>
       )}

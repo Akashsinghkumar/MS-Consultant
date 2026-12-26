@@ -8,7 +8,7 @@ One React website, one WhatsApp number, five verticals:
 - **HR Services** — faculty & staff placements, pan-India
 - **Business Consulting** — taking startups and existing companies from zero to profitable
 
-Every CTA on every page opens WhatsApp with a prefilled message. No contact forms that submit anywhere, no payment/fee collection on the site — enquiry only, by design.
+Faculty registration uses Razorpay and Google Sheets. See [Faculty setup](server/FACULTY_SETUP.md) for configuration and deployment.
 
 ## Setup
 
@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Then build for production with `npm run build` (outputs to `dist/`), and deploy `dist/` to any static host (Netlify, Vercel, Hostinger, etc.) or your existing hosting.
+Build with `npm run build` and run the Node server with `npm start` for faculty registration. The registration API requires the Node server.
 
 ## Pages
 
@@ -46,4 +46,3 @@ Then build for production with `npm run build` (outputs to `dist/`), and deploy 
 
 - Built with Vite + React Router — no Tailwind dependency, plain CSS in `src/App.css`.
 - The floating WhatsApp bubble (`src/components/WhatsAppButton.jsx`) appears on every page via `src/components/Layout.jsx`.
-- No NACH / payment / auto-debit collection anywhere on the site, per instruction — all enquiries route to WhatsApp for the team to handle directly.

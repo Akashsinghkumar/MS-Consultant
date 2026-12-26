@@ -16,6 +16,8 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import Pricing from "./pages/Pricing";
 import Enquiry from "./pages/Enquiry";
+import FacultyRegistration from "./pages/FacultyRegistration";
+import FacultyPayment from "./pages/FacultyPayment";
 import Contact from "./pages/Contact";
 import "./App.css";
 
@@ -39,6 +41,8 @@ export default function App() {
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/pricing" element={<Pricing />} />
+          <Route path="/enquiry/faculty-registration" element={<FacultyRegistration />} />
+          <Route path="/faculty-payment" element={<FacultyPayment />} />
           <Route path="/enquiry/:type" element={<Enquiry />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
