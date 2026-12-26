@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #faf6eb; color: #192744; font: 16px/1.5 system-ui, sans-serif }
+    main { max-width: 760px; margin: 32px auto; padding: 24px; background: white; border: 1px solid #e4d8bd; border-radius: 18px }
+    h1 { margin: 0 } fieldset { border: 1px solid #e4d8bd; border-radius: 12px; margin: 20px 0; padding: 16px }
+    legend { font-weight: 700 } .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px }
+    label { display: block } input:not([type=checkbox]), select { width: 100%; padding: 12px; border: 1px solid #d8cdb6; border-radius: 9px; font: inherit; margin-top: 5px }
+    button { background: #e7b343; color: #192744; border: 0; padding: 14px 24px; border-radius: 30px; font: inherit; font-weight: 700; cursor: pointer }
+    #message { color: #a12b23 } [hidden] { display: none !important }
+    @media(max-width: 560px) { main { margin: 10px; padding: 16px } .grid { grid-template-columns: 1fr } }
+  </style>
+</head>
+<body>
+  <main data-reference="<?= reference ?>">
+    <h1>MS Consultant</h1>
+    <h2>Faculty Registration</h2>
+    <p>One-time registration fee ₹500</p>
+    <form id="registration">
+      <fieldset><legend>Personal details</legend><div class="grid">
+        <label>Full name *<input name="fullName" required maxlength="100"></label>
+        <label>Mobile number *<input name="mobile" type="tel" required></label>
+        <label>WhatsApp number (if different)<input name="whatsapp" type="tel"></label>
+        <label>Email address *<input name="email" type="email" required></label>
+        <label>Current city / address *<input name="city" required></label>
+        <label>Date of birth (optional)<input name="dob" type="date"></label>
+      </div></fieldset>
+      <fieldset><legend>Academic &amp; professional details</legend><div class="grid">
+        <label>Highest qualification *<input name="qualification" required></label>
+        <label>College / University<input name="college"></label>
+        <label>Teaching subjects / specialization *<input name="subjects" required></label>
+        <label>Total teaching experience<input name="experience"></label>
+        <label>Previous institutions<input name="institutions"></label>
+        <label>Classes / levels taught<input name="classes"></label>
+        <label>Languages known<input name="languages"></label>
+      </div></fieldset>
+      <fieldset><legend>Job preferences</legend><div class="grid">
+        <label>Preferred job role *<input name="role" required></label>
+        <label>Preferred locations *<input name="locations" required></label>
+        <label>Willing to relocate?<select name="relocation"><option value="">Select</option><option>Yes</option><option>No</option><option>Depends</option></select></label>
+      </div></fieldset>
+      <fieldset><legend>Documents</legend>
+        <label>Updated CV / Resume (optional, up to 5 MB)<input name="resume" type="file" accept=".pdf,.doc,.docx"></label>
+      </fieldset>
+      <p><label><input type="checkbox" name="consent" value="yes" required>
+        I confirm that the information and documents provided by me are true and accurate to the best of my knowledge. I authorize MS Consultant to use my profile details for faculty opportunity matching and to contact me regarding relevant job openings. I understand that registration does not by itself guarantee selection or employment. Any job-security commitment, if offered, will be governed by a separate written policy shared with me.
+      </label></p>
+      <button id="submit" type="submit">Submit and pay ₹500</button>
+    </form>
+    <p id="message" role="status"></p>
+    <p><a id="payment" target="_top" hidden>Continue to Razorpay</a></p>
+  </main>
+  <script>
+    const form = document.getElementById("registration");
+    const message = document.getElementById("message");
+    const button = document.getElementById("submit");
+    const payment = document.getElementById("payment");
+    const reference = document.querySelector("main").dataset.reference;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      button.disabled = true;
+      message.textContent = "Preparing payment…";
+      google.script.run.withSuccessHandler(function (result) {
+        button.disabled = false;
+        if (!result || !result.ok || !result.paymentUrl) {
+          message.textContent = (result && result.error) || "Unable to start payment.";
+          return;
+        }
+        message.textContent = "Your registration is ready. Continue to Razorpay to pay.";
+        payment.href = result.paymentUrl;
+        payment.hidden = false;
+        button.hidden = true;
+      }).withFailureHandler(function () {
+        button.disabled = false;
+        message.textContent = "Unable to submit. Check your details and CV size, then try again.";
+      }).submitFacultyForm(form);
+    });
+    function checkPayment() {
+      google.script.run.withSuccessHandler(function (result) {
+        if (result && result.ok && result.status === "paid") {
+          message.textContent = "Payment confirmed. Registration ID: " + result.registration_id;
+          return;
+        }
+        message.textContent = "Payment confirmation is pending. Please wait.";
+        setTimeout(checkPayment, 5000);
+      }).withFailureHandler(function () {
+        message.textContent = "Payment status is temporarily unavailable. Please refresh.";
+      }).getFacultyStatus(reference);
+    }
+    if (reference) { form.hidden = true; checkPayment(); }
+  </script>
+</body>
+</html>

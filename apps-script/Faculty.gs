@@ -56,6 +56,34 @@ function doPost(e) {
   }
 }
 
+// Serve the registration form and payment return page without a Node server.
+function doGet(e) {
+  const page = HtmlService.createTemplateFromFile("Faculty");
+  page.reference = String((e && e.parameter && e.parameter.ref) || "");
+  return page.evaluate().setTitle("MS Consultant Faculty Registration");
+}
+
+function submitFacultyForm(form) {
+  const fields = ["fullName", "mobile", "whatsapp", "email", "city", "dob",
+    "qualification", "college", "subjects", "experience", "institutions",
+    "classes", "languages", "role", "locations", "relocation"];
+  const profile = {};
+  fields.forEach(function (key) { profile[key] = String(form[key] || "").trim(); });
+  profile.consent = form.consent === "yes";
+  const request = { profile: profile, hosted: true };
+  if (form.resume && typeof form.resume.getBytes === "function" && form.resume.getBytes().length) {
+    const bytes = form.resume.getBytes();
+    if (bytes.length > 5 * 1024 * 1024) throw new Error("Please upload a CV smaller than 5 MB.");
+    request.resume = { name: form.resume.getName(), type: form.resume.getContentType(),
+      base64: Utilities.base64Encode(bytes) };
+  }
+  return register_(request);
+}
+
+function getFacultyStatus(reference) {
+  return status_(String(reference || ""));
+}
+
 function razorpay_(path, method, body) {
   const props = properties_();
   const key = props.getProperty("RAZORPAY_KEY_ID");
@@ -107,7 +135,7 @@ function register_(request) {
     reference_id: reference, description: "Faculty registration fee",
     customer: { name: name, contact: mobile, email: email },
     notify: { sms: false, email: false },
-    callback_url: base + "/faculty-payment?ref=" + encodeURIComponent(reference),
+    callback_url: (request.hosted ? ScriptApp.getService().getUrl() : base + "/faculty-payment") + "?ref=" + encodeURIComponent(reference),
     callback_method: "get"
   });
   withLock_(function () {
